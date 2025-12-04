@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <title>IFAD Proje Katılım Platformu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="IFAD projeleri kapsamında yürütülen anket ve katılım süreçleri için çevrimiçi platform." />
+
+    <style>
+        :root {
+            --primary: #0c6aa6;
+            --primary-dark: #08486f;
+            --secondary: #f4a300;
+            --bg: rgba(245, 247, 251, 0.9);
+            --card-bg: #ffffff;
+            --text-main: #1f2933;
+            --text-muted: #6b7280;
+            --border-soft: #e5e7eb;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            /* Arka plan: sizin blob görseliniz + üstüne hafif beyaz/gradyan */
+            background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.801), rgba(245, 247, 251, 0.226)),
+    url("https://i.ibb.co/s9GLXSVH/arka-plan-jpg.jpg") no-repeat fixed center / cover;
+
+            color: var(--text-main);
+        background-size: cover;
+    background-position: center 5%}
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .top-banner {
+            background: #022a40;
+            color: #e5f3ff;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            text-align: center;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-title-main {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .nav-title-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            padding: 6px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.2s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-cta span.icon {
+            font-size: 1rem;
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 18px auto 8px auto;
+            padding: 0 16px 18px 16px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+            gap: 26px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero-left h1 span {
+            color: var(--primary);
+        }
+
+        .hero-left p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 560px;
+        }
+
+        .kdkap-note {
+            margin-top: 10px;
+            font-size: 0.83rem;
+            color: #374151;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(209, 213, 219, 0.9);
+        }
+
+        .hero-badges {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--secondary);
+        }
+
+        .hero-cta-row {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            border: none;
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+        }
+
+        .btn-secondary {
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-soft);
+            background: #ffffff;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .hero-right {
+            background: radial-gradient(circle at top left, #e0f2ff, #e5ecff);
+            border-radius: var(--radius-lg);
+            padding: 18px 16px 16px 16px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-right-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .hero-right-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .period-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .period-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .period-select {
+            padding: 7px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            background: #ffffff;
+            font-size: 0.85rem;
+        }
+
+        .info-pill {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(12, 106, 166, 0.08);
+            color: var(--primary-dark);
+        }
+
+        .hero-stats {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.7);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            flex: 1;
+            min-width: 120px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 12px;
+            padding: 8px 10px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 16px 32px 16px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .section-header p {
+            margin: 4px 0 0 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-label {
+            color: var(--text-muted);
+        }
+
+        .filter-select,
+        .filter-search {
+            padding: 7px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            background: #ffffff;
+            font-size: 0.85rem;
+        }
+
+        .filter-search {
+            min-width: 150px;
+        }
+
+        .survey-grid {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .survey-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 16px 14px 14px 14px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .survey-chip-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+        }
+
+        .chip {
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.04);
+            color: var(--text-muted);
+        }
+
+        .status-pill {
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+
+        .status-open {
+            background: rgba(16, 185, 129, 0.12);
+            color: #047857;
+        }
+
+        .status-closed {
+            background: rgba(248, 113, 113, 0.16);
+            color: #b91c1c;
+        }
+
+        .survey-title {
+            font-size: 0.96rem;
+            font-weight: 600;
+        }
+
+        .survey-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .survey-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .survey-actions {
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-link {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: none;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-link.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px dashed rgba(148, 163, 184, 0.8);
+        }
+
+        .badge-small {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 12px 12px 10px 12px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        .step-number {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            background: rgba(12, 106, 166, 0.08);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .step-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .step-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-soft);
+            background: #ffffff;
+            margin-top: 10px;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 14px 16px 18px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            text-decoration: underline;
+            text-decoration-style: dotted;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-right {
+                order: -1;
+            }
+
+            .survey-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .how-it-works {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 4px;
+            }
+
+            .survey-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .how-it-works {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-search {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <span>Bu platform, IFAD tarafından desteklenen Kırsal Dezavantajlı Alanlar Kalkınma Projesi (KDAKP) kapsamında paydaş katılımını güçlendirmek amacıyla hazırlanmıştır.</span>
+    </div>
+
+    <header>
+        <nav class="nav">
+            <div class="nav-left">
+                <!-- IFAD logosu -->
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQZX-R_GuyaCoYj0f5uZDq2Z3-Km7g5vQOpaW4wdWcEA&s"
+                    alt="IFAD Logosu"
+                    class="logo-img"
+                />
+                <div>
+                    <div class="nav-title-main">IFAD Proje Katılım Platformu</div>
+                    <div class="nav-title-sub">Kırsal Dezavantajlı Alanlar Kalkınma Projesi (KDAKP)</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#anketler">Anketler</a>
+                
+                <a href="#nasil">Nasıl Çalışır?</a>
+                <a href="#iletisim">İletişim</a>
+            </div>
+            <a href="#anketler" class="nav-cta">
+                <span class="icon">📝</span>
+                Ankete Katıl
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-left">
+                <h1>
+                    IFAD projeleri için <span>katılımcı</span> ve <span>şeffaf</span> karar alma süreci.
+                </h1>
+                <p>
+                    Bu platform, Kırsal Dezavantajlı Alanlar Kalkınma Projesi kapsamında vatandaş, üretici, STK ve kurum
+                    temsilcilerinin görüş ve önerilerini sistematik biçimde toplamaya yönelik bir çevrimiçi katılım aracıdır.
+                </p>
+
+                <!-- İstediğiniz tam ibare -->
+                <p class="kdkap-note">
+                    Kırsal Dezavantajlı Alanlar Kalkınma Projesi (KDAKP), Tarım ve Orman Bakanlığı, Tarım Reformu Genel
+                    Müdürlüğü tarafından, Uluslararası Tarımsal Kalkınma Fonu’ndan sağlanan dış kaynak ve Türkiye
+                    Cumhuriyeti katkısıyla, Birleşmiş Milletler Kalkınma Programı iş birliğinde yürütülmektedir.
+                </p>
+
+                <div class="hero-badges">
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Kırsal kalkınma &amp; tarım odaklı anketler
+                    </div>
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Veri gizliliğine uygun (KVKK)
+                    </div>
+                </div>
+
+                <div class="hero-cta-row">
+                    <button class="btn-primary" onclick="scrollToSurveys()">
+                        Aktif Anketlere Git
+                        <span>↓</span>
+                    </button>
+                    <button class="btn-secondary" onclick="document.getElementById('projeler').scrollIntoView({behavior:'smooth'})">
+                        Projeler Hakkında Bilgi
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-right-title">İlçe Seçimi</div>
+                <div class="hero-right-subtitle">2025 - 2026 proje dönemine ait anketler görüntülenmektedir.</div>
+
+                <div class="period-row">
+                    <span class="period-label">İlçe:</span>
+                    <select class="period-select" id="periodSelect" onchange="onPeriodChange()">
+                        <option value="Akkışla" selected>Akkışla</option>
+                        <option value="Sarıoğlan">Sarıoğlan</option>
+                        <option value="Felahiye">Felahiye</option>
+                        <option value="Pınarbaşı">Pınarbaşı</option>
+                        <option value="Sarız">Sarız</option>
+                        <option value="Tomarza">Tomarza</option>
+                    </select>
+                </div>
+
+                <div class="info-pill">
+                    <span>ℹ️</span>
+                    Dönem seçiminde sadece görüntüleme değişir; geçmiş dönem anketleri arşiv niteliğindedir.
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Aktif Anket</div>
+                        <div class="stat-value" id="statActive">3</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Tamamlanan Anket</div>
+                        <div class="stat-value" id="statClosed">5</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Toplam Katılımcı</div>
+                        <div class="stat-value" id="statParticipants">1.245+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANKETLER BÖLÜMÜ (önceki sürümle aynı, sadece kısalttım) -->
+        <section class="section" id="anketler">
+            <div class="section-header">
+                <div>
+                    <h2>Aktif Anketler</h2>
+                    <p>IFAD projeleri kapsamında açılan anketler üzerinden görüş ve önerilerinizi iletebilirsiniz.</p>
+                </div>
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <span class="filter-label">İl / Bölge:</span>
+                        <select class="filter-select" id="filterRegion">
+                            <option value="all">Tümü</option>
+                            <option value="EKK-1">EKK-1</option>
+                            <option value="EKK-2">EKK-1</option>
+                            <option value="EKK-3">EKK-3</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Tema:</span>
+                        <select class="filter-select" id="filterTheme">
+                            <option value="all">Tümü</option>
+                            <option value="hayvancilik">Hayvancılık</option>
+                            <option value="bitkisel">Bitkisel Üretim</option>
+                            <option value="kirsal_turizm">Kırsal Turizm</option>
+                            <option value="sosyal_icerme">Sosyal İçerme</option>
+                        </select>
+                    </div>
+                    <input
+                        type="text"
+                        id="filterSearch"
+                        class="filter-search"
+                        placeholder="Anket başlığında ara..."
+                    />
+                </div>
+            </div>
+
+            <div class="survey-grid" id="surveyGrid">
+                <!-- ÖRNEK ANKETLER (içeriği aynı tutuyorum) -->
+                <article
+                    class="survey-card"
+                    data-region="kayseri"
+                    data-theme="hayvancilik"
+                    data-status="open"
+                >
+                    <div class="survey-chip-row">
+                        <span class="chip">Kayseri &mdash; Büyükbaş / Süt Sektörü</span>
+                        <span class="status-pill status-open">Aktif</span>
+                    </div>
+                    <h3 class="survey-title">
+                        Kayseri İli Büyükbaş Hayvancılık Yatırım İhtiyaç Analizi Anketi
+                    </h3>
+                    <p class="survey-desc">
+                        Büyükbaş hayvancılık yapan üreticilerimizin mevcut kapasite, yatırım ihtiyacı, teknik
+                        destek ve finansman beklentilerini belirlemek amacıyla hazırlanmıştır.
+                    </p>
+                    <div class="survey-meta">
+                        Son Yanıt Tarihi: <strong>31.12.2025</strong> &nbsp; • &nbsp; Tahmini Süre: 8 dakika
+                    </div>
+                    <div class="survey-actions">
+                        <button class="btn-link" onclick="openSurvey('https://YOUR_GOOGLE_FORMS_LINK_1')">
+                            Ankete Katıl
+                            <span>↗</span>
+                        </button>
+                        <button class="btn-link secondary">
+                            Bilgi Notu (PDF)
+                        </button>
+                    </div>
+                    <div class="badge-small">Tema: Hayvancılık • IFAD Proje Bileşeni 1</div>
+                </article>
+
+                <article
+                    class="survey-card"
+                    data-region="kayseri"
+                    data-theme="bitkisel"
+                    data-status="open"
+                >
+                    <div class="survey-chip-row">
+                        <span class="chip">Kayseri &mdash; Bitkisel Üretim</span>
+                        <span class="status-pill status-open">Aktif</span>
+                    </div>
+                    <h3 class="survey-title">
+                        Kuraklığa Dayanıklı Ürünler ve Aspir Yetiştiriciliği Anketi
+                    </h3>
+                    <p class="survey-desc">
+                        Kuraklıkla mücadele kapsamında aspir ve benzeri ürünleri yetiştiren veya yetiştirmek
+                        isteyen üreticilerin ihtiyaç ve beklentilerini tespit etmeye yöneliktir.
+                    </p>
+                    <div class="survey-meta">
+                        Son Yanıt Tarihi: <strong>15.01.2026</strong> &nbsp; • &nbsp; Tahmini Süre: 6 dakika
+                    </div>
+                    <div class="survey-actions">
+                        <button class="btn-link" onclick="openSurvey('https://YOUR_GOOGLE_FORMS_LINK_2')">
+                            Ankete Katıl
+                            <span>↗</span>
+                        </button>
+                        <button class="btn-link secondary">
+                            Kısa Tanıtım Metni
+                        </button>
+                    </div>
+                    <div class="badge-small">Tema: Bitkisel Üretim • IFAD Proje Bileşeni 2</div>
+                </article>
+
+                <article
+                    class="survey-card"
+                    data-region="sivas"
+                    data-theme="kirsal_turizm"
+                    data-status="open"
+                >
+                    <div class="survey-chip-row">
+                        <span class="chip">Sivas &mdash; Kırsal Turizm</span>
+                        <span class="status-pill status-open">Aktif</span>
+                    </div>
+                    <h3 class="survey-title">
+                        Kırsal Turizm Potansiyeli ve Hizmet İhtiyaçları Anketi
+                    </h3>
+                    <p class="survey-desc">
+                        Kırsal turizm faaliyetleri yürüten veya yürütmek isteyen girişimcilerin altyapı, tanıtım
+                        ve eğitim ihtiyaçlarını ortaya koymak amacıyla uygulanmaktadır.
+                    </p>
+                    <div class="survey-meta">
+                        Son Yanıt Tarihi: <strong>28.02.2026</strong> &nbsp; • &nbsp; Tahmini Süre: 7 dakika
+                    </div>
+                    <div class="survey-actions">
+                        <button class="btn-link" onclick="openSurvey('https://YOUR_GOOGLE_FORMS_LINK_3')">
+                            Ankete Katıl
+                            <span>↗</span>
+                        </button>
+                        <button class="btn-link secondary">
+                            Örnek Uygulamalar
+                        </button>
+                    </div>
+                    <div class="badge-small">Tema: Kırsal Turizm • IFAD Proje Bileşeni 3</div>
+                </article>
+
+                <article
+                    class="survey-card"
+                    data-region="yozgat"
+                    data-theme="sosyal_icerme"
+                    data-status="closed"
+                >
+                    <div class="survey-chip-row">
+                        <span class="chip">Yozgat &mdash; Sosyal İçerme</span>
+                        <span class="status-pill status-closed">Tamamlandı</span>
+                    </div>
+                    <h3 class="survey-title">
+                        Kırsal Alanda Genç ve Kadın Girişimciliği Anketi
+                    </h3>
+                    <p class="survey-desc">
+                        Genç ve kadın girişimcilerin finansmana erişim, eğitim ve mentorluk ihtiyaçlarını
+                        değerlendirmek üzere 2024 yılı içerisinde uygulanmıştır.
+                    </p>
+                    <div class="survey-meta">
+                        Uygulama Dönemi: <strong>2024</strong> &nbsp; • &nbsp; Katılımcı Sayısı: 315
+                    </div>
+                    <div class="survey-actions">
+                        <button class="btn-link secondary">
+                            Sonuç Raporu (Özet)
+                        </button>
+                        <span class="badge-small">Arşiv Anketi</span>
+                    </div>
+                </article>
+
+                <article
+                    class="survey-card"
+                    data-region="kayseri"
+                    data-theme="bitkisel"
+                    data-status="closed"
+                >
+                    <div class="survey-chip-row">
+                        <span class="chip">Kayseri &mdash; Bitkisel Üretim</span>
+                        <span class="status-pill status-closed">Tamamlandı</span>
+                    </div>
+                    <h3 class="survey-title">
+                        Sulama ve Su Verimliliği Uygulamaları Anketi
+                    </h3>
+                    <p class="survey-desc">
+                        Çiftçilerin sulama alışkanlıkları ve su verimliliğine yönelik uygulamalarını analiz etmek
+                        için 2023 yılında gerçekleştirilmiştir.
+                    </p>
+                    <div class="survey-meta">
+                        Uygulama Dönemi: <strong>2023</strong> &nbsp; • &nbsp; Katılımcı Sayısı: 420
+                    </div>
+                    <div class="survey-actions">
+                        <button class="btn-link secondary">
+                            Sonuç Raporu (PDF)
+                        </button>
+                        <span class="badge-small">Arşiv Anketi</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="projeler">
+            <div class="section-header">
+                <div>
+                    <h2>Proje Hakkında</h2>
+                    <p>IFAD destekli projelerde katılımcı planlama, izleme ve değerlendirme yaklaşımı.</p>
+                </div>
+            </div>
+
+            <p style="font-size:0.9rem; color:var(--text-muted); max-width:900px;">
+                Platform; IFAD finansmanlı kırsal kalkınma projelerinde, proje döngüsünün her aşamasında (tasarım,
+                uygulama, izleme, değerlendirme) paydaş görüşlerini sayısal ve nitel veri olarak toplamak amacıyla
+                tasarlanmıştır. Üreticiler, kooperatifler, yerel yönetimler ve diğer paydaşlar; ilgili anketler
+                aracılığıyla ihtiyaç, öncelik ve önerilerini iletebilmektedir.
+            </p>
+
+            <div class="how-it-works" id="nasil">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Anket Tasarımı</div>
+                    <div class="step-text">
+                        Proje bileşenlerine göre hedef kitle ve amaç netleştirilir; sorular IFAD rehberlerine ve ulusal
+                        mevzuata uygun şekilde hazırlanır.
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Uygulama &amp; Duyuru</div>
+                    <div class="step-text">
+                        Anketler belirlenen il ve ilçelerde duyurulur, üreticiler ve paydaşlar çevrimiçi olarak
+                        platform üzerinden ankete erişir.
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Analiz &amp; Geri Bildirim</div>
+                    <div class="step-text">
+                        Toplanan veriler analiz edilerek proje yönetim birimlerine raporlanır; özet sonuçlar uygun
+                        olduğu ölçüde kamuoyuyla paylaşılır.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="iletisim">
+            <div class="section-header">
+                <div>
+                    <h2>İletişim</h2>
+                    <p>Platform hakkında bilgi almak veya teknik destek talep etmek için.</p>
+                </div>
+            </div>
+
+            <p style="font-size:0.9rem; color:var(--text-muted); max-width:700px;">
+                Platform yönetimi: <strong>Kayseri İl Tarım ve Orman Müdürlüğü &ndash; Proje ve Ar-Ge Birimi</strong> (örnek).
+                <br /><br />
+                E-posta: <a href="mailto:ornekadres@tarimorman.gov.tr">kayseri@tarimorman.gov.tr</a> <br />
+                Telefon: +90 (352) 338 21 44
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                &copy; <span id="yearSpan"></span> IFAD Proje Katılım Platformu.
+                Tüm hakları saklıdır.
+            </div>
+            <div class="footer-links">
+                <a href="#">KVKK Aydınlatma Metni</a>
+                <a href="#">Çerez Politikası</a>
+                <a href="#">Açık Veri &amp; Şeffaflık</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const regionSelect = document.getElementById('filterRegion');
+        const themeSelect = document.getElementById('filterTheme');
+        const searchInput = document.getElementById('filterSearch');
+        const surveyCards = Array.from(document.querySelectorAll('.survey-card'));
+        const yearSpan = document.getElementById('yearSpan');
+
+        yearSpan.textContent = new Date().getFullYear();
+
+        function applyFilters() {
+            const region = regionSelect.value;
+            const theme = themeSelect.value;
+            const search = (searchInput.value || '').toLowerCase();
+
+            surveyCards.forEach(card => {
+                const cardRegion = card.dataset.region;
+                const cardTheme = card.dataset.theme;
+                const title = card.querySelector('.survey-title').textContent.toLowerCase();
+
+                const matchRegion = region === 'all' || cardRegion === region;
+                const matchTheme = theme === 'all' || cardTheme === theme;
+                const matchSearch = !search || title.includes(search);
+
+                card.style.display = (matchRegion && matchTheme && matchSearch) ? '' : 'none';
+            });
+        }
+
+        regionSelect.addEventListener('change', applyFilters);
+        themeSelect.addEventListener('change', applyFilters);
+        searchInput.addEventListener('input', applyFilters);
+
+        function openSurvey(url) {
+            if (!url || url.includes('YOUR_GOOGLE_FORMS_LINK')) {
+                alert('Bu örnek bir ankettir. Kendi Google Forms / anket linkinizi HTML içinde güncelleyiniz.');
+                return;
+            }
+            window.open(url, '_blank');
+        }
+
+        function scrollToSurveys() {
+            const el = document.getElementById('anketler');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function onPeriodChange() {
+            const period = document.getElementById('periodSelect').value;
+            console.log('Seçilen dönem:', period);
+        }
+    </script>
+</body>
+</html>
